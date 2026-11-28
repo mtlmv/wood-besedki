@@ -1,0 +1,36 @@
+package ru.woodbesedki.order;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+import org.springframework.boot.test.web.server.LocalServerPort;
+import org.springframework.http.*;
+import static org.assertj.core.api.Assertions.assertThat;
+@SpringBootTest(webEnvironment=SpringBootTest.WebEnvironment.RANDOM_PORT, properties={"spring.datasource.url=jdbc:h2:mem:orders-test;DB_CLOSE_DELAY=-1","spring.jpa.hibernate.ddl-auto=create-drop"})
+class OrderControllerTest {
+ @LocalServerPort int port;
+
+ @Autowired OrderRepository orders;
+ @Test void savesKnownProductAndRejectsUnknown() {
+  String url="http://localhost:"+port+"/api/orders";
+  String valid="{\"firstName\":\"Иван\",\"lastName\":\"Иванов\",\"phone\":\"+7 999 123-45-67\",\"fulfillment\":\"DELIVERY\",\"deliveryAddress\":\"Москва, Лесная 1\",\"items\":[{\"productId\":\"dining-table\",\"quantity\":1}]}";
+  HttpResponse<String> created=post(url,valid);
+  assertThat(created.statusCode()).isEqualTo(201);
+  assertThat(orders.count()).isEqualTo(1);
+  Order saved=orders.findAll().getFirst();
+  assertThat(saved.firstName).isEqualTo("Иван");
+  assertThat(saved.lastName).isEqualTo("Иванов");
+  assertThat(saved.fulfillment).isEqualTo("DELIVERY");
+  assertThat(saved.deliveryAddress).isEqualTo("Москва, Лесная 1");
+  HttpResponse<String> invalid=post(url,valid.replace("dining-table","missing"));
+  assertThat(invalid.statusCode()).isEqualTo(400);
+  assertThat(post(url,valid.replace("Москва, Лесная 1"," ")).statusCode()).isEqualTo(400);
+  assertThat(post(url,valid.replace("DELIVERY","PICKUP").replace("Москва, Лесная 1"," ")).statusCode()).isEqualTo(201);
+  assertThat(orders.findAll().getLast().deliveryAddress).isNull();
+  assertThat(orders.count()).isEqualTo(2);
+ }
+ private HttpResponse<String> post(String url,String body){try(var client=HttpClient.newHttpClient()){return client.send(HttpRequest.newBuilder(URI.create(url)).header("Content-Type","application/json").POST(HttpRequest.BodyPublishers.ofString(body)).build(),HttpResponse.BodyHandlers.ofString());}catch(Exception e){throw new RuntimeException(e);}}
+}

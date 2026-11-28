@@ -1,0 +1,10 @@
+node_modules/
+.next/
+out/
+.env*
+!.env.example
+*.tsbuildinfo
+backend/target/
+backend/data/
+frontend/tests/screenshots/
+.taste-skill/
