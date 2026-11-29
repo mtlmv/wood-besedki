@@ -27,6 +27,7 @@ class OrderControllerTest {
   assertThat(saved.deliveryAddress).isEqualTo("Москва, Лесная 1");
   HttpResponse<String> invalid=post(url,valid.replace("dining-table","missing"));
   assertThat(invalid.statusCode()).isEqualTo(400);
+  assertThat(post(url,valid.replace("{\"productId\":\"dining-table\",\"quantity\":1}","null")).statusCode()).isEqualTo(400);
   assertThat(post(url,valid.replace("Москва, Лесная 1"," ")).statusCode()).isEqualTo(400);
   assertThat(post(url,valid.replace("DELIVERY","PICKUP").replace("Москва, Лесная 1"," ")).statusCode()).isEqualTo(201);
   assertThat(orders.findAll().getLast().deliveryAddress).isNull();

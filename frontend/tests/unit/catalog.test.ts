@@ -1,9 +1,12 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {configuredPrice,products} from '../../src/lib/catalog.ts';
-test('базовые цены заданы для всех опубликованных изделий',()=>assert(products.every(p=>p.price!==null&&p.price>0)));
-test('изменённые размеры стола не сохраняют старую цену',()=>{
- const base={productId:'dining-table',material:'Дуб',length:220,width:90,height:75};
- assert.equal(configuredPrice(base),22000);
- assert.equal(configuredPrice({...base,width:100}),null);
+import {categories,products} from '../../src/lib/catalog.ts';
+
+test('каждая категория наполнена, а у товаров нет опубликованных цен и размеров',()=>{
+ assert.equal(categories.length,10);
+ assert.equal(products.length,43);
+ assert(['dining-table','table-set','carved-chair','chair-set','chain-light'].every(id=>!products.some(product=>product.id===id)));
+ assert(categories.every(category=>products.some(product=>product.category===category.id)));
+ assert(products.every(product=>product.price===null&&product.description&&!product.defaults));
+ assert.equal(products.filter(product=>product.image.startsWith('/images/catalog/')).length,40);
 });

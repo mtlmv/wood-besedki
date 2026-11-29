@@ -15,9 +15,7 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
       <div className="product-body">
         <h1>{product.name}</h1>
         <FavoriteButton productId={product.id}/>
-        <p className="product-price">{product.price?`${product.price.toLocaleString('ru-RU')} ₽`:'Цена по запросу'}</p>
         <Configuration productId={product.id} />
-        <p className="product-note">{product.defaults?'Цена указана для базовых параметров. Изменённую конфигурацию уточним при заказе.':'Детали и стоимость уточним при заказе.'}</p>
       </div>
     </main>
   );

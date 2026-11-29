@@ -12,9 +12,9 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 @RestController @RequestMapping("/api/orders")
 public class OrderController {
- record Item(@NotBlank String productId,String material,@Positive BigDecimal length,@Positive BigDecimal width,@Positive BigDecimal height,@Min(1) @Max(99) int quantity) {}
+ record Item(@NotBlank @Size(max=100) String productId,@Size(max=100) String material,@Positive BigDecimal length,@Positive BigDecimal width,@Positive BigDecimal height,@Min(1) @Max(99) int quantity) {}
  enum Fulfillment { DELIVERY, PICKUP }
- record Request(@NotBlank @Size(max=100) String firstName,@NotBlank @Size(max=100) String lastName,@NotBlank @Pattern(regexp="[+0-9 ()-]{10,20}") String phone,@NotNull Fulfillment fulfillment,@Size(max=500) String deliveryAddress,@Size(max=2000) String comment,@NotEmpty List<@Valid Item> items) {}
+ record Request(@NotBlank @Size(max=100) String firstName,@NotBlank @Size(max=100) String lastName,@NotBlank @Pattern(regexp="[+0-9 ()-]{10,20}") String phone,@NotNull Fulfillment fulfillment,@Size(max=500) String deliveryAddress,@Size(max=2000) String comment,@NotEmpty @Size(max=50) List<@NotNull @Valid Item> items) {}
  record Receipt(long id,Instant createdAt) {}
  private final OrderRepository repository; private final ObjectMapper json;
  OrderController(OrderRepository repository,ObjectMapper json){this.repository=repository;this.json=json;}
