@@ -12,6 +12,10 @@ public class Order {
  @Column(length=500) public String deliveryAddress;
  @Column(length=2000) public String comment;
  @Lob @Column(nullable=false) public String itemsJson;
+ @Column(length=20) public String notificationStatus = "PENDING";
+ public Integer notificationAttempts = 0;
+ public Instant notifiedAt;
+ @Column(length=500) public String notificationError;
  protected Order() {}
  public Order(String firstName,String lastName,String phone,String fulfillment,String deliveryAddress,String comment,String itemsJson){this.createdAt=Instant.now();this.firstName=firstName;this.lastName=lastName;this.phone=phone;this.fulfillment=fulfillment;this.deliveryAddress=deliveryAddress;this.comment=comment;this.itemsJson=itemsJson;}
 }

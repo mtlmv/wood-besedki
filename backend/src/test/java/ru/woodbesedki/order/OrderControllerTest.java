@@ -16,7 +16,7 @@ class OrderControllerTest {
  @Autowired OrderRepository orders;
  @Test void savesKnownProductAndRejectsUnknown() {
   String url="http://localhost:"+port+"/api/orders";
-  String valid="{\"firstName\":\"Иван\",\"lastName\":\"Иванов\",\"phone\":\"+7 999 123-45-67\",\"fulfillment\":\"DELIVERY\",\"deliveryAddress\":\"Москва, Лесная 1\",\"items\":[{\"productId\":\"dining-table\",\"quantity\":1}]}";
+  String valid="{\"firstName\":\"Иван\",\"lastName\":\"Иванов\",\"phone\":\"+7 999 123-45-67\",\"fulfillment\":\"DELIVERY\",\"deliveryAddress\":\"Москва, Лесная 1\",\"items\":[{\"productId\":\"photo-stol-1\",\"material\":\"Дуб\",\"quantity\":1}]}";
   HttpResponse<String> created=post(url,valid);
   assertThat(created.statusCode()).isEqualTo(201);
   assertThat(orders.count()).isEqualTo(1);
@@ -25,12 +25,19 @@ class OrderControllerTest {
   assertThat(saved.lastName).isEqualTo("Иванов");
   assertThat(saved.fulfillment).isEqualTo("DELIVERY");
   assertThat(saved.deliveryAddress).isEqualTo("Москва, Лесная 1");
-  HttpResponse<String> invalid=post(url,valid.replace("dining-table","missing"));
+  assertThat(saved.itemsJson).contains("\"price\":13990", "\"priceFrom\":true", "\"priceUnit\":\"linear_meter\"");
+  assertThat(saved.notificationStatus).isEqualTo("PENDING");
+  HttpResponse<String> invalid=post(url,valid.replace("photo-stol-1","missing"));
   assertThat(invalid.statusCode()).isEqualTo(400);
-  assertThat(post(url,valid.replace("{\"productId\":\"dining-table\",\"quantity\":1}","null")).statusCode()).isEqualTo(400);
+  assertThat(post(url,valid.replace("{\"productId\":\"photo-stol-1\",\"material\":\"Дуб\",\"quantity\":1}","null")).statusCode()).isEqualTo(400);
   assertThat(post(url,valid.replace("Москва, Лесная 1"," ")).statusCode()).isEqualTo(400);
   assertThat(post(url,valid.replace("DELIVERY","PICKUP").replace("Москва, Лесная 1"," ")).statusCode()).isEqualTo(201);
   assertThat(orders.findAll().getLast().deliveryAddress).isNull();
+  assertThat(orders.count()).isEqualTo(2);
+  assertThat(post(url,"x".repeat(32_769)).statusCode()).isEqualTo(413);
+  assertThat(orders.count()).isEqualTo(2);
+  assertThat(post(url,valid.replace("+7 999 123-45-67","          ")).statusCode()).isEqualTo(400);
+  assertThat(post(url,valid.replace("photo-stol-1","dining-table")).statusCode()).isEqualTo(400);
   assertThat(orders.count()).isEqualTo(2);
  }
  private HttpResponse<String> post(String url,String body){try(var client=HttpClient.newHttpClient()){return client.send(HttpRequest.newBuilder(URI.create(url)).header("Content-Type","application/json").POST(HttpRequest.BodyPublishers.ofString(body)).build(),HttpResponse.BodyHandlers.ofString());}catch(Exception e){throw new RuntimeException(e);}}

@@ -20,7 +20,7 @@ function Icon({name}:{name:'home'|'catalog'|'cart'|'heart'|'contact'|'search'}){
 function ContactIcon({name}:{name:'telegram'|'whatsapp'}){return name==='telegram'?<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m21 3-3.3 18-6.1-4.4-3.2 2.2.5-4.3L21 3 3 10.5l5.4 2.1"/></svg>:<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20.3 11.6a8.3 8.3 0 0 1-12.2 7.3L3 20l1.2-4.9a8.3 8.3 0 1 1 16.1-3.5z"/><path d="M8.7 8.3c-.5.2-.9 1-.8 1.6.2 1.6 2.6 4.5 5 5.4 1.2.4 2.6.1 2.9-.7l-1.9-1.1-1.1.7c-1.2-.5-2.2-1.5-2.8-2.7l.7-1.1z"/></svg>}
 
 export default function Shell({children}:{children:React.ReactNode}){
- const path=usePathname(),home=path==='/',catalog=path.startsWith('/catalog'),cart=path==='/cart';
+ const path=usePathname(),home=path==='/',catalog=path.startsWith('/catalog'),cart=path==='/cart',order=path==='/order';
  const [searchOpen,setSearchOpen]=useState(false);
  const [contactOpen,setContactOpen]=useState(false);
  const searchInput=useRef<HTMLInputElement>(null);
@@ -32,10 +32,10 @@ export default function Shell({children}:{children:React.ReactNode}){
  return <>
   <header className="site-header mobile-header">
    <Link className="brand-link" href="/" aria-label="Wood Besedki — главная"><BrandMark/></Link>
-   <button type="button" className="mobile-search-trigger" aria-label="Поиск товаров" aria-expanded={searchOpen} aria-controls="mobile-search-panel" onClick={()=>{setContactOpen(false);setSearchOpen(v=>!v)}}><Icon name="search"/><span>Поиск</span></button>
-   <div id="mobile-search-panel" className="mobile-search-panel" inert={!searchOpen} aria-hidden={!searchOpen}>
+   {!catalog&&!order&&<button type="button" className="mobile-search-trigger" aria-label="Поиск товаров" aria-expanded={searchOpen} aria-controls="mobile-search-panel" onClick={()=>{setContactOpen(false);setSearchOpen(v=>!v)}}><Icon name="search"/><span>Поиск</span></button>}
+   {!catalog&&!order&&<div id="mobile-search-panel" className="mobile-search-panel" inert={!searchOpen} aria-hidden={!searchOpen}>
     <form action="/catalog" method="get"><input ref={searchInput} type="search" name="q" aria-label="Поиск по каталогу" placeholder="Название товара"/><button type="submit">Найти</button></form>
-   </div>
+   </div>}
   </header>
   <DesktopHeader/>{children}{error&&<p className="global-error" role="alert">{error}</p>}
   <nav className="bottom-nav" aria-label="Основная навигация">
@@ -45,6 +45,6 @@ export default function Shell({children}:{children:React.ReactNode}){
    <Link aria-current={cart?'page':undefined} href="/cart"><Icon name="cart"/><span>Корзина{count>0?` (${count})`:''}</span></Link>
    <button type="button" aria-expanded={contactOpen} aria-controls="contact-panel" onClick={()=>{setSearchOpen(false);setContactOpen(v=>!v)}}><Icon name="contact"/><span>Связаться</span></button>
   </nav>
-  {contactOpen&&<><button type="button" className="contact-backdrop" aria-label="Закрыть контакты" onClick={()=>setContactOpen(false)}/><section id="contact-panel" className="contact-panel" aria-label="Способы связи"><div className="contact-panel-heading"><h2>Связаться с нами</h2><button type="button" aria-label="Закрыть" onClick={()=>setContactOpen(false)}>×</button></div><a className="contact-row" href="https://wa.me/79674055548" target="_blank" rel="noopener noreferrer"><span className="contact-row-icon whatsapp"><ContactIcon name="whatsapp"/></span><span>WhatsApp<strong>+7 967 405-55-48</strong></span><span aria-hidden="true">↗</span></a><a className="contact-row" href="https://t.me/+79674055548" target="_blank" rel="noopener noreferrer"><span className="contact-row-icon telegram"><ContactIcon name="telegram"/></span><span>Telegram<strong>+7 967 405-55-48</strong></span><span aria-hidden="true">↗</span></a></section></>}
+  {contactOpen&&<><button type="button" className="contact-backdrop" aria-label="Закрыть контакты" onClick={()=>setContactOpen(false)}/><section id="contact-panel" className="contact-panel" aria-label="Способы связи"><div className="contact-panel-heading"><h2>Связаться с нами</h2><button type="button" aria-label="Закрыть" onClick={()=>setContactOpen(false)}>×</button></div><a className="contact-row" href="https://wa.me/79674055548" target="_blank" rel="noopener noreferrer"><span className="contact-row-icon whatsapp"><ContactIcon name="whatsapp"/></span><span>WhatsApp<strong>+7 967 405-55-48</strong></span></a><a className="contact-row" href="https://t.me/+79674055548" target="_blank" rel="noopener noreferrer"><span className="contact-row-icon telegram"><ContactIcon name="telegram"/></span><span>Telegram<strong>+7 967 405-55-48</strong></span></a></section></>}
  </>;
 }
