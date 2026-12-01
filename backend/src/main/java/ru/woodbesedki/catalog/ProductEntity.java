@@ -10,6 +10,7 @@ class ProductEntity {
  @Column(nullable=false,length=100) String category;
  @Column(nullable=false,length=500) String image;
  @Column(length=3000) String description;
+ @Column(length=100) String material;
  @Column(length=3000) String imagesJson;
  BigDecimal price;
  Boolean priceFrom;

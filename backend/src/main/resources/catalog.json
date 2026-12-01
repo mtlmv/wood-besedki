@@ -6,7 +6,11 @@
     "image": "/images/catalog/besedka-1.webp",
     "description": "Открытая беседка с многоскатной крышей и широким входом. Резные панели занимают нижнюю часть пролётов, а декоративные элементы повторяются под карнизом.",
     "price": 349990,
-    "priceFrom": true
+    "priceFrom": true,
+    "images": [
+      "/images/catalog/besedka-1.webp",
+      "/images/catalog/besedka-1-2.webp"
+    ]
   },
   {
     "id": "photo-besedka-2",
@@ -15,7 +19,11 @@
     "image": "/images/catalog/besedka-2.webp",
     "description": "Беседка с многоскатной крышей и плотными решётчатыми панелями по бокам. У входа остаётся открытый проход; рисунок решётки повторяется на нескольких стенах.",
     "price": 349990,
-    "priceFrom": true
+    "priceFrom": true,
+    "images": [
+      "/images/catalog/besedka-2.webp",
+      "/images/catalog/besedka-2-2.webp"
+    ]
   },
   {
     "id": "photo-besedka-3",
@@ -24,7 +32,11 @@
     "image": "/images/catalog/besedka-3.webp",
     "description": "Беседка с открытыми арочными проёмами и невысокими перилами. Светлая древесина и резные детали под крышей подчёркивают форму опор.",
     "price": 349990,
-    "priceFrom": true
+    "priceFrom": true,
+    "images": [
+      "/images/catalog/besedka-3.webp",
+      "/images/catalog/besedka-3-2.webp"
+    ]
   },
   {
     "id": "photo-besedka-4",
@@ -33,7 +45,11 @@
     "image": "/images/catalog/besedka-4.webp",
     "description": "Беседка с тёплой древесной отделкой и арочными проёмами. Под крышей виден повторяющийся декоративный узор, по низу расположены сплошные ограждения.",
     "price": 349990,
-    "priceFrom": true
+    "priceFrom": true,
+    "images": [
+      "/images/catalog/besedka-4.webp",
+      "/images/catalog/besedka-4-2.webp"
+    ]
   },
   {
     "id": "photo-besedka-5",
@@ -42,7 +58,12 @@
     "image": "/images/catalog/besedka-5.webp",
     "description": "Прямоугольная беседка с двускатной крышей и открытым центральным проходом. Боковые секции заполнены деревянной решёткой, а по периметру видны сплошные нижние панели.",
     "price": 349990,
-    "priceFrom": true
+    "priceFrom": true,
+    "images": [
+      "/images/catalog/besedka-5.webp",
+      "/images/catalog/besedka-5-2.webp",
+      "/images/catalog/besedka-5-3.webp"
+    ]
   },
   {
     "id": "photo-besedka-6",
@@ -51,7 +72,12 @@
     "image": "/images/catalog/besedka-6.webp",
     "description": "Небольшая беседка с шатровой крышей и открытым входом. Резные панели окружают проёмы, под кровлей заметна декоративная деревянная окантовка.",
     "price": 349990,
-    "priceFrom": true
+    "priceFrom": true,
+    "images": [
+      "/images/catalog/besedka-6.webp",
+      "/images/catalog/besedka-6-2.webp",
+      "/images/catalog/besedka-6-3.webp"
+    ]
   },
   {
     "id": "photo-besedka-7",
@@ -60,7 +86,12 @@
     "image": "/images/catalog/besedka-7.webp",
     "description": "Беседка с широкой крышей и каменным элементом у одного из углов. Стены частично закрыты деревянной решёткой, а у входа оставлен открытый проход.",
     "price": 349990,
-    "priceFrom": true
+    "priceFrom": true,
+    "images": [
+      "/images/catalog/besedka-7.webp",
+      "/images/catalog/besedka-7-2.webp",
+      "/images/catalog/besedka-7-3.webp"
+    ]
   },
   {
     "id": "photo-besedki-8",
@@ -69,7 +100,11 @@
     "image": "/images/catalog/besedki-8.webp",
     "description": "Многогранная беседка с тёмной крышей и деревянными решётчатыми ограждениями. Панели повторяются по периметру, оставляя открытым вход.",
     "price": 349990,
-    "priceFrom": true
+    "priceFrom": true,
+    "images": [
+      "/images/catalog/besedki-8.webp",
+      "/images/catalog/besedki-8-2.webp"
+    ]
   },
   {
     "id": "photo-stol-1",
@@ -79,7 +114,12 @@
     "description": "Круглый деревянный стол показан вместе с несколькими стульями в обеденной зоне. У стульев фигурные спинки, а под столешницей видно центральное основание.",
     "price": 13990,
     "priceFrom": true,
-    "priceUnit": "linear_meter"
+    "priceUnit": "linear_meter",
+    "images": [
+      "/images/catalog/stol-1.webp",
+      "/images/catalog/stol-1-2.webp",
+      "/images/catalog/stol-1-3.webp"
+    ]
   },
   {
     "id": "photo-stol-2",
@@ -89,7 +129,12 @@
     "description": "Прямоугольная столешница опирается на два широких фигурных основания. Рисунок древесины заметен по всей поверхности, а торцы столешницы подчеркнуты толстой кромкой.",
     "price": 13990,
     "priceFrom": true,
-    "priceUnit": "linear_meter"
+    "priceUnit": "linear_meter",
+    "images": [
+      "/images/catalog/stol-2.webp",
+      "/images/catalog/stol-2-2.webp",
+      "/images/catalog/stol-2-3.webp"
+    ]
   },
   {
     "id": "photo-stol-3",
@@ -99,7 +144,11 @@
     "description": "Длинный деревянный стол стоит в помещении с деревянной отделкой. По обеим сторонам расположены стулья, в центре столешницы остаётся свободное место для сервировки.",
     "price": 13990,
     "priceFrom": true,
-    "priceUnit": "linear_meter"
+    "priceUnit": "linear_meter",
+    "images": [
+      "/images/catalog/stol-3.webp",
+      "/images/catalog/stol-3-2.webp"
+    ]
   },
   {
     "id": "photo-stol-4",
@@ -109,7 +158,11 @@
     "description": "Прямоугольный обеденный стол окружён стульями с высокими спинками. Длинная столешница и прямые линии основания хорошо видны на фоне деревянной отделки помещения.",
     "price": 13990,
     "priceFrom": true,
-    "priceUnit": "linear_meter"
+    "priceUnit": "linear_meter",
+    "images": [
+      "/images/catalog/stol-4.webp",
+      "/images/catalog/stol-4-2.webp"
+    ]
   },
   {
     "id": "photo-stol-5",
@@ -119,7 +172,11 @@
     "description": "Круглый стол расположен под открытым навесом. Широкая столешница собрана из деревянных досок, ниже видно центральное основание с расходящимися опорами.",
     "price": 13990,
     "priceFrom": true,
-    "priceUnit": "linear_meter"
+    "priceUnit": "linear_meter",
+    "images": [
+      "/images/catalog/stol-5.webp",
+      "/images/catalog/stol-5-2.webp"
+    ]
   },
   {
     "id": "photo-stol-6",
@@ -129,7 +186,12 @@
     "description": "Прямоугольный стол с деревянным основанием и столешницей, выложенной мелкими квадратными плитками разных оттенков. На фото он установлен в беседке рядом с деревянными скамьями.",
     "price": 13990,
     "priceFrom": true,
-    "priceUnit": "linear_meter"
+    "priceUnit": "linear_meter",
+    "images": [
+      "/images/catalog/stol-6.png",
+      "/images/catalog/stol-6-2.webp",
+      "/images/catalog/stol-6-3.webp"
+    ]
   },
   {
     "id": "photo-stul-1",
@@ -137,7 +199,12 @@
     "category": "chairs",
     "image": "/images/catalog/stul-1.webp",
     "description": "Кресло с высокой резной спинкой и широкими деревянными подлокотниками. На сиденье и ножках заметен естественный рисунок древесины; спинка украшена фигурными деталями.",
-    "price": 6700
+    "price": 6700,
+    "images": [
+      "/images/catalog/stul-1.webp",
+      "/images/catalog/stul-1-2.webp",
+      "/images/catalog/stul-1-3.webp"
+    ]
   },
   {
     "id": "photo-stul-2",
@@ -145,7 +212,12 @@
     "category": "chairs",
     "image": "/images/catalog/stul-2.webp",
     "description": "Стул с высокой узкой спинкой и ровным деревянным сиденьем. Верх спинки оформлен резной фигурной накладкой, ножки имеют прямую форму.",
-    "price": 5990
+    "price": 5990,
+    "images": [
+      "/images/catalog/stul-2.webp",
+      "/images/catalog/stul-2-2.webp",
+      "/images/catalog/stul-2-3.webp"
+    ]
   },
   {
     "id": "photo-stul-3",
@@ -154,7 +226,12 @@
     "image": "/images/catalog/stul-3.webp",
     "description": "Кресло-качалка с изогнутыми полозьями и мягкими вставками на сиденье и спинке. Тёмный деревянный каркас дополнен резным навершием и подлокотниками.",
     "price": 21990,
-    "priceFrom": true
+    "priceFrom": true,
+    "images": [
+      "/images/catalog/stul-3.webp",
+      "/images/catalog/stul-3-2.webp",
+      "/images/catalog/stul-3-3.webp"
+    ]
   },
   {
     "id": "photo-stul-4",
@@ -163,7 +240,12 @@
     "image": "/images/catalog/stul-4.webp",
     "description": "Светлое деревянное кресло-качалка с изогнутыми полозьями. На высокой спинке видна мягкая вставка, а сиденье и подлокотники выполнены в том же светлом тоне.",
     "price": 21990,
-    "priceFrom": true
+    "priceFrom": true,
+    "images": [
+      "/images/catalog/stul-4.webp",
+      "/images/catalog/stul-4-2.webp",
+      "/images/catalog/stul-4-3.webp"
+    ]
   },
   {
     "id": "photo-stul-5",
@@ -171,7 +253,12 @@
     "category": "chairs",
     "image": "/images/catalog/stul-5.png",
     "description": "Деревянный стул с высокой фигурной спинкой и резным цветочным узором на верхней планке. В центре спинки — отдельная деревянная вставка, сиденье собрано из широких досок, ножки прямые.",
-    "price": 5300
+    "price": 5300,
+    "images": [
+      "/images/catalog/stul-5.png",
+      "/images/catalog/stul-5-2.webp",
+      "/images/catalog/stul-5-3.webp"
+    ]
   },
   {
     "id": "photo-stul-6",
@@ -180,7 +267,12 @@
     "image": "/images/catalog/stul-6.png",
     "description": "Кресло-качалка на деревянных полозьях с широкими подлокотниками. Спинка украшена резным узором, сиденье и центральная часть спинки обиты материалом коричневого цвета.",
     "price": 21990,
-    "priceFrom": true
+    "priceFrom": true,
+    "images": [
+      "/images/catalog/stul-6.png",
+      "/images/catalog/stul-6-2.webp",
+      "/images/catalog/stul-6-3.webp"
+    ]
   },
   {
     "id": "photo-shkaf-1",
@@ -188,7 +280,11 @@
     "category": "cabinets",
     "image": "/images/catalog/shkaf-1.webp",
     "description": "Высокий деревянный буфет разделён на верхнюю и нижнюю части. Сверху расположены дверцы со вставками и открытая полка, снизу — закрытые шкафчики и выдвижные ящики.",
-    "price": 80000
+    "price": 80000,
+    "images": [
+      "/images/catalog/shkaf-1.webp",
+      "/images/catalog/shkaf-1-2.webp"
+    ]
   },
   {
     "id": "photo-shkaf-2",
@@ -197,7 +293,12 @@
     "image": "/images/catalog/shkaf-2.webp",
     "description": "Двухстворчатый деревянный шкаф с прямым верхом и выступающим карнизом. На дверцах видны вертикальные панели и тёмные ручки, поверхность сохраняет рисунок древесины.",
     "price": 59990,
-    "priceFrom": true
+    "priceFrom": true,
+    "images": [
+      "/images/catalog/shkaf-2.webp",
+      "/images/catalog/shkaf-2-2.webp",
+      "/images/catalog/shkaf-2-3.webp"
+    ]
   },
   {
     "id": "photo-shkaf-3",
@@ -206,7 +307,12 @@
     "image": "/images/catalog/shkaf-3.png",
     "description": "Широкий шкаф с выступающим верхним карнизом и деревянными створками из вертикальных досок. На фото центральный проём открыт, по бокам видны створки с поперечными накладками.",
     "price": 59990,
-    "priceFrom": true
+    "priceFrom": true,
+    "images": [
+      "/images/catalog/shkaf-3.png",
+      "/images/catalog/shkaf-3-2.webp",
+      "/images/catalog/shkaf-3-3.webp"
+    ]
   },
   {
     "id": "photo-shkaf-4",
@@ -215,7 +321,11 @@
     "image": "/images/catalog/shkaf-4.png",
     "description": "Буфет с двумя застеклёнными верхними дверцами, открытой нишей, двумя ящиками и закрытым нижним отделением. Деревянные фасады дополнены тёмной металлической фурнитурой.",
     "price": 59990,
-    "priceFrom": true
+    "priceFrom": true,
+    "images": [
+      "/images/catalog/shkaf-4.png",
+      "/images/catalog/shkaf-4-2.webp"
+    ]
   },
   {
     "id": "photo-lustri-1",
@@ -224,7 +334,11 @@
     "image": "/images/catalog/lustri-1.webp",
     "description": "Круглая люстра подвешена под потолком на цепях. Несколько светильников расположены вокруг деревянного каркаса, в центре видна система крепления.",
     "price": 19990,
-    "priceFrom": true
+    "priceFrom": true,
+    "images": [
+      "/images/catalog/lustri-1.webp",
+      "/images/catalog/lustri-1-2.webp"
+    ]
   },
   {
     "id": "photo-lustri-3",
@@ -233,7 +347,11 @@
     "image": "/images/catalog/lustri-3.webp",
     "description": "Светильник собран вокруг длинной деревянной балки. К ней на тёмных подвесах прикреплены несколько фонарей, расположенных в один ряд.",
     "price": 19990,
-    "priceFrom": true
+    "priceFrom": true,
+    "images": [
+      "/images/catalog/lustri-3.webp",
+      "/images/catalog/lustri-3-2.webp"
+    ]
   },
   {
     "id": "photo-lustra-4",
@@ -242,7 +360,11 @@
     "image": "/images/catalog/lustra-4.png",
     "description": "Длинная деревянная балка подвешена к потолку на тёмных цепях. В нижнюю часть встроены шесть круглых светильников, расположенных в один ряд.",
     "price": 9500,
-    "priceFrom": true
+    "priceFrom": true,
+    "images": [
+      "/images/catalog/lustra-4.png",
+      "/images/catalog/lustra-4-2.webp"
+    ]
   },
   {
     "id": "photo-lezhak-1",
@@ -251,7 +373,12 @@
     "image": "/images/catalog/lezhak-1.webp",
     "description": "Шезлонг из деревянных планок с наклонной спинкой и подлокотниками. Каркас приподнят над землёй на коротких ножках, вдоль сиденья видны ровные промежутки между планками.",
     "price": 15990,
-    "priceFrom": true
+    "priceFrom": true,
+    "images": [
+      "/images/catalog/lezhak-1.webp",
+      "/images/catalog/lezhak-1-2.webp",
+      "/images/catalog/lezhak-1-3.webp"
+    ]
   },
   {
     "id": "photo-lezhak-2",
@@ -260,7 +387,12 @@
     "image": "/images/catalog/lezhak-2.webp",
     "description": "Низкий лежак с длинной реечной поверхностью и приподнятой спинкой. Прямые линии каркаса и светлый оттенок дерева хорошо видны на садовом фоне.",
     "price": 15990,
-    "priceFrom": true
+    "priceFrom": true,
+    "images": [
+      "/images/catalog/lezhak-2.webp",
+      "/images/catalog/lezhak-2-2.webp",
+      "/images/catalog/lezhak-2-3.webp"
+    ]
   },
   {
     "id": "photo-lezhak-3",
@@ -269,7 +401,12 @@
     "image": "/images/catalog/lezhak-3.webp",
     "description": "Деревянный лежак с длинным реечным сиденьем и наклонной спинкой. По бокам остаются открытыми прямые элементы каркаса, без подлокотников и мягкой обивки.",
     "price": 15990,
-    "priceFrom": true
+    "priceFrom": true,
+    "images": [
+      "/images/catalog/lezhak-3.webp",
+      "/images/catalog/lezhak-3-2.webp",
+      "/images/catalog/lezhak-3-3.webp"
+    ]
   },
   {
     "id": "photo-kuhni-1",
@@ -279,7 +416,12 @@
     "description": "Кухонный гарнитур расположен вдоль двух стен помещения. Внизу видны закрытые шкафы и ящики, сверху — секции с дверцами; отделка выдержана в тёплом древесном тоне.",
     "price": 45000,
     "priceFrom": true,
-    "priceUnit": "meter"
+    "priceUnit": "meter",
+    "images": [
+      "/images/catalog/kuhni-1.webp",
+      "/images/catalog/kuhni-1-2.webp",
+      "/images/catalog/kuhni-1-3.webp"
+    ]
   },
   {
     "id": "photo-kuhni-2",
@@ -289,7 +431,12 @@
     "description": "Деревянный гарнитур с тёмной рабочей поверхностью и встроенной техникой. Над столешницей расположены верхние шкафы, а нижние фасады продолжают общий рисунок древесины.",
     "price": 45000,
     "priceFrom": true,
-    "priceUnit": "meter"
+    "priceUnit": "meter",
+    "images": [
+      "/images/catalog/kuhni-2.webp",
+      "/images/catalog/kuhni-2-2.webp",
+      "/images/catalog/kuhni-2-3.webp"
+    ]
   },
   {
     "id": "photo-kuhni-3",
@@ -299,7 +446,11 @@
     "description": "Кухонный буфет с верхними шкафчиками, открытой центральной нишей и несколькими ящиками. Фасады оформлены вертикальными деревянными филёнками, под рабочей зоной видны закрытые отделения.",
     "price": 45000,
     "priceFrom": true,
-    "priceUnit": "meter"
+    "priceUnit": "meter",
+    "images": [
+      "/images/catalog/kuhni-3.webp",
+      "/images/catalog/kuhni-3-2.webp"
+    ]
   },
   {
     "id": "photo-kuhni-4",
@@ -309,7 +460,11 @@
     "description": "Длинный кухонный гарнитур с открытыми полками и закрытыми нижними шкафами. Рабочая поверхность тянется вдоль стены, над ней размещены навесные секции.",
     "price": 45000,
     "priceFrom": true,
-    "priceUnit": "meter"
+    "priceUnit": "meter",
+    "images": [
+      "/images/catalog/kuhni-4.webp",
+      "/images/catalog/kuhni-4-2.webp"
+    ]
   },
   {
     "id": "photo-kuhni-5",
@@ -319,7 +474,11 @@
     "description": "Деревянный кухонный буфет с открытыми полками сверху и закрытыми шкафами снизу. По центру расположена широкая рабочая поверхность, фасады отличаются заметным рисунком древесины.",
     "price": 45000,
     "priceFrom": true,
-    "priceUnit": "meter"
+    "priceUnit": "meter",
+    "images": [
+      "/images/catalog/kuhni-5.webp",
+      "/images/catalog/kuhni-5-2.webp"
+    ]
   },
   {
     "id": "photo-kacheli-1",
@@ -328,7 +487,11 @@
     "image": "/images/catalog/kacheli-1.webp",
     "description": "Качели со скамьёй подвешены под деревянной перголой. Резные элементы украшают верх конструкции, у сиденья видны спинка и подлокотники.",
     "price": 89990,
-    "priceFrom": true
+    "priceFrom": true,
+    "images": [
+      "/images/catalog/kacheli-1.webp",
+      "/images/catalog/kacheli-1-2.webp"
+    ]
   },
   {
     "id": "photo-kacheli-2",
@@ -337,7 +500,12 @@
     "image": "/images/catalog/kacheli-2.webp",
     "description": "Деревянная скамья подвешена под широким скатным навесом. У качелей открытые боковины, а крыша защищает сиденье сверху.",
     "price": 89990,
-    "priceFrom": true
+    "priceFrom": true,
+    "images": [
+      "/images/catalog/kacheli-2.webp",
+      "/images/catalog/kacheli-2-2.webp",
+      "/images/catalog/kacheli-2-3.webp"
+    ]
   },
   {
     "id": "photo-kacheli-3png",
@@ -346,7 +514,11 @@
     "image": "/images/catalog/kacheli-3png.webp",
     "description": "Качели с подвесной скамьёй стоят под открытой деревянной перголой. Сиденье дополнено спинкой и подлокотниками, верхняя решётка пропускает свет.",
     "price": 89990,
-    "priceFrom": true
+    "priceFrom": true,
+    "images": [
+      "/images/catalog/kacheli-3png.webp",
+      "/images/catalog/kacheli-3png-2.webp"
+    ]
   },
   {
     "id": "photo-kacheli-4",
@@ -355,7 +527,11 @@
     "image": "/images/catalog/kacheli-4.webp",
     "description": "Скамья со спинкой подвешена на открытой А-образной раме. Сверху нет сплошной крыши, поэтому хорошо видны балки и точки подвеса.",
     "price": 89990,
-    "priceFrom": true
+    "priceFrom": true,
+    "images": [
+      "/images/catalog/kacheli-4.webp",
+      "/images/catalog/kacheli-4-2.webp"
+    ]
   },
   {
     "id": "photo-krovat-1",
@@ -364,7 +540,12 @@
     "image": "/images/catalog/krovat-1.webp",
     "description": "Широкое деревянное основание с высокой решётчатой спинкой и боковыми подлокотниками. На фото предмет расположен в помещении у стены; поверхность собрана из планок.",
     "price": 39990,
-    "priceFrom": true
+    "priceFrom": true,
+    "images": [
+      "/images/catalog/krovat-1.webp",
+      "/images/catalog/krovat-1-2.webp",
+      "/images/catalog/krovat-1-3.webp"
+    ]
   },
   {
     "id": "photo-krovat-2",
@@ -372,7 +553,12 @@
     "category": "beds",
     "image": "/images/catalog/krovat-2.webp",
     "description": "Кровать с высоким прямоугольным изголовьем и тёмной древесной отделкой. У изголовья видны вертикальные доски, по бокам расположены прикроватные тумбы.",
-    "price": 75000
+    "price": 75000,
+    "images": [
+      "/images/catalog/krovat-2.webp",
+      "/images/catalog/krovat-2-2.webp",
+      "/images/catalog/krovat-2-3.webp"
+    ]
   },
   {
     "id": "photo-krovat-3",
@@ -381,7 +567,12 @@
     "image": "/images/catalog/krovat-3.png",
     "description": "Кровать с прямыми деревянными стойками и светлым реечным основанием. Изголовье собрано из горизонтальных планок, боковые царги и ножки сохраняют простую прямую форму.",
     "price": 37990,
-    "priceFrom": true
+    "priceFrom": true,
+    "images": [
+      "/images/catalog/krovat-3.png",
+      "/images/catalog/krovat-3-2.webp",
+      "/images/catalog/krovat-3-3.webp"
+    ]
   },
   {
     "id": "photo-krovat-4",
@@ -389,7 +580,11 @@
     "category": "beds",
     "image": "/images/catalog/krovat-4.png",
     "description": "Деревянная кровать с высоким изголовьем и мягкими вставками коричневого цвета. Основание выполнено из поперечных реек, у изножья видны массивные угловые стойки.",
-    "price": 75000
+    "price": 75000,
+    "images": [
+      "/images/catalog/krovat-4.png",
+      "/images/catalog/krovat-4-2.webp"
+    ]
   },
   {
     "id": "photo-krovat-5",
@@ -398,7 +593,11 @@
     "image": "/images/catalog/krovat-5.png",
     "description": "Деревянное основание с продольными рейками, высокой спинкой и боковыми подлокотниками. Верх спинки имеет фигурный край и резной растительный узор.",
     "price": 39990,
-    "priceFrom": true
+    "priceFrom": true,
+    "images": [
+      "/images/catalog/krovat-5.png",
+      "/images/catalog/krovat-5-2.webp"
+    ]
   },
   {
     "id": "photo-tumba-1",
@@ -406,7 +605,12 @@
     "category": "bedside-tables",
     "image": "/images/catalog/tumba-1.webp",
     "description": "Светлая тумба с длинной столешницей и несколькими выдвижными ящиками. Под ящиками оставлена открытая полка, ножки имеют прямую форму.",
-    "price": 45000
+    "price": 45000,
+    "images": [
+      "/images/catalog/tumba-1.webp",
+      "/images/catalog/tumba-1-2.webp",
+      "/images/catalog/tumba-1-3.webp"
+    ]
   },
   {
     "id": "photo-tumba-2",
@@ -414,7 +618,12 @@
     "category": "bedside-tables",
     "image": "/images/catalog/tumba-2.webp",
     "description": "Тёмная тумба с тремя ящиками в верхней части. Ниже расположена открытая полка; металлические ручки контрастируют с древесной отделкой.",
-    "price": 45000
+    "price": 45000,
+    "images": [
+      "/images/catalog/tumba-2.webp",
+      "/images/catalog/tumba-2-2.webp",
+      "/images/catalog/tumba-2-3.webp"
+    ]
   },
   {
     "id": "photo-tubma-3",
@@ -422,7 +631,12 @@
     "category": "bedside-tables",
     "image": "/images/catalog/tubma-3.webp",
     "description": "Узкая деревянная консоль с выдвижными ящиками и длинной нижней полкой. Столешница опирается на прямые ножки, фасады ящиков выделены тёмными ручками.",
-    "price": 45000
+    "price": 45000,
+    "images": [
+      "/images/catalog/tubma-3.webp",
+      "/images/catalog/tubma-3-2.webp",
+      "/images/catalog/tubma-3-3.webp"
+    ]
   },
   {
     "id": "photo-tubma-4",
@@ -430,7 +644,12 @@
     "category": "bedside-tables",
     "image": "/images/catalog/tubma-4.webp",
     "description": "Компактная прикроватная тумба с тремя ящиками. Деревянные фасады и боковины оформлены в тёплом тоне, по центру ящиков видны тёмные ручки.",
-    "price": 11000
+    "price": 11000,
+    "images": [
+      "/images/catalog/tubma-4.webp",
+      "/images/catalog/tubma-4-2.webp",
+      "/images/catalog/tubma-4-3.webp"
+    ]
   },
   {
     "id": "photo-arka-1",
@@ -438,7 +657,11 @@
     "category": "arches",
     "image": "/images/catalog/arka-1.png",
     "description": "Деревянная садовая арка с широкими стойками, двумя дугообразными верхними рамами и поперечными перекладинами. Боковые секции заполнены диагональной решёткой.",
-    "price": 90000
+    "price": 90000,
+    "images": [
+      "/images/catalog/arka-1.png",
+      "/images/catalog/arka-1-2.webp"
+    ]
   },
   {
     "id": "photo-arka-2",
@@ -446,7 +669,11 @@
     "category": "arches",
     "image": "/images/catalog/arka-2.png",
     "description": "Садовая арка с двумя дугообразными сводами, соединёнными поперечными перекладинами. По бокам расположены деревянные решётчатые панели между массивными стойками.",
-    "price": 90000
+    "price": 90000,
+    "images": [
+      "/images/catalog/arka-2.png",
+      "/images/catalog/arka-2-2.webp"
+    ]
   },
   {
     "id": "photo-skameika-1",
@@ -455,7 +682,12 @@
     "image": "/images/catalog/skameika-1.png",
     "description": "Деревянная скамья со спинкой из вертикальных планок и сиденьем из широких досок. Верхняя планка спинки украшена резным растительным узором.",
     "price": 46990,
-    "priceFrom": true
+    "priceFrom": true,
+    "images": [
+      "/images/catalog/skameika-1.png",
+      "/images/catalog/skameika-1-2.webp",
+      "/images/catalog/skameika-1-3.webp"
+    ]
   },
   {
     "id": "photo-skameika-2",
@@ -464,6 +696,11 @@
     "image": "/images/catalog/skameika-2.png",
     "description": "Длинная деревянная скамья с реечной спинкой и сиденьем из нескольких досок. На верхней планке спинки виден резной узор, опоры имеют прямую форму.",
     "price": 46990,
-    "priceFrom": true
+    "priceFrom": true,
+    "images": [
+      "/images/catalog/skameika-2.png",
+      "/images/catalog/skameika-2-2.webp",
+      "/images/catalog/skameika-2-3.webp"
+    ]
   }
 ]

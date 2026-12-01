@@ -1,6 +1,20 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {categories,formatPrice,priceUnit,products} from '../../src/lib/catalog.ts';
+import {categories,formatPrice,priceUnit,products,withCurrentImages} from '../../src/lib/catalog.ts';
+
+test('удалённые ракурсы исчезают из данных API без пустой миниатюры',()=>{
+ const twoPhotoIds='besedka-1 besedka-2 besedka-3 besedka-4 besedki-8 stol-3 stol-4 stol-5 shkaf-1 shkaf-4 lustri-1 lustri-3 lustra-4 kuhni-3 kuhni-4 kuhni-5 kacheli-1 kacheli-3png kacheli-4 krovat-4 krovat-5 arka-1 arka-2'.split(' ').map(id=>'photo-'+id);
+ for(const id of twoPhotoIds){
+  const product=products.find(item=>item.id===id)!;
+  assert.equal(product.images?.length,2,id);
+  const stale={...product,images:[...product.images!,product.images![1].replace('-2.webp','-3.webp')]};
+  assert.deepEqual(withCurrentImages(stale).images,product.images,id);
+ }
+ assert.equal(products.filter(product=>product.images?.length===3).length,29);
+ const product=products.find(item=>item.id==='photo-arka-1')!;
+ assert.deepEqual(withCurrentImages({...product,images:[product.image,'/uploads/custom.webp','/images/catalog/arka-1-3.webp']}).images,
+  [product.image,'/uploads/custom.webp','/images/catalog/arka-1-2.webp']);
+});
 
 test('категории наполнены, цены и пометки «от» соответствуют каталогу',()=>{
  assert.equal(categories.length,12);

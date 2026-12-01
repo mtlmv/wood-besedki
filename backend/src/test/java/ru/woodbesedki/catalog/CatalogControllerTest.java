@@ -38,9 +38,19 @@ class CatalogControllerTest {
     assertThat(cabinet.body()).contains("\"category\":\"cabinets\"", "\"price\":59990", "\"priceFrom\":true");
    }
    ProductEntity changed=repository.findById("photo-stol-1").orElseThrow();
+   assertThat(catalog.find("photo-stol-1").orElseThrow().images()).hasSize(3);
+   changed.imagesJson="[\"/images/catalog/stol-1.webp\",\"/uploads/custom.webp\"]";
    changed.price=null;repository.save(changed);
+   ProductEntity gazebo=repository.findById("photo-besedka-1").orElseThrow();
+   gazebo.imagesJson="[\"/images/catalog/besedka-1.webp\",\"/images/catalog/besedka-1-2.webp\",\"/images/catalog/besedka-1-3.webp\"]";
+   repository.save(gazebo);
    catalog.seed();
    assertThat(repository.findById("photo-stol-1").orElseThrow().price).isEqualByComparingTo("13990");
+   assertThat(catalog.find("photo-stol-1").orElseThrow().images()).containsExactly(
+    "/images/catalog/stol-1.webp", "/uploads/custom.webp",
+    "/images/catalog/stol-1-2.webp", "/images/catalog/stol-1-3.webp");
+   assertThat(catalog.find("photo-besedka-1").orElseThrow().images()).containsExactly(
+    "/images/catalog/besedka-1.webp", "/images/catalog/besedka-1-2.webp");
    var missing=client.send(HttpRequest.newBuilder(URI.create("http://localhost:"+port+"/api/products/dining-table")).build(),HttpResponse.BodyHandlers.ofString());
    assertThat(missing.statusCode()).isEqualTo(404);
    catalog.visible("photo-stol-1",false);

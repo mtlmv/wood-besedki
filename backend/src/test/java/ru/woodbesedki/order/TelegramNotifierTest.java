@@ -13,6 +13,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
+import tools.jackson.databind.ObjectMapper;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -26,6 +27,7 @@ class TelegramNotifierTest {
  @LocalServerPort int port;
  @Autowired OrderRepository orders;
  @Autowired TelegramNotifier notifier;
+ @Autowired ObjectMapper json;
 
  private static HttpServer startServer() {
   try {
@@ -50,7 +52,7 @@ class TelegramNotifierTest {
  @AfterAll static void stopServer() { telegram.stop(0); }
 
  @Test void retriesFailedNotificationWithoutLosingOrder() throws Exception {
-  String payload="{\"firstName\":\"Иван\",\"lastName\":\"Иванов\",\"phone\":\"+7 999 123-45-67\",\"fulfillment\":\"PICKUP\",\"items\":[{\"productId\":\"photo-stol-1\",\"material\":\"Дуб\",\"quantity\":1}]}";
+  String payload="{\"firstName\":\"Иван\",\"lastName\":\"Иванов\",\"phone\":\"+7 999 123-45-67\",\"fulfillment\":\"PICKUP\",\"items\":[{\"productId\":\"photo-stol-1\",\"material\":\"Дуб\",\"length\":220,\"quantity\":1},{\"productId\":\"photo-stul-1\",\"material\":\"Сосна\",\"quantity\":2}]}";
   try (var client=HttpClient.newHttpClient()) {
    var response=client.send(HttpRequest.newBuilder(URI.create("http://localhost:"+port+"/api/orders"))
     .header("Content-Type","application/json").POST(HttpRequest.BodyPublishers.ofString(payload)).build(),HttpResponse.BodyHandlers.ofString());
@@ -60,7 +62,9 @@ class TelegramNotifierTest {
    notifier.retryPending();
    assertThat(orders.findAll().getFirst().notificationStatus).isEqualTo("SENT");
    assertThat(orders.findAll().getFirst().notificationAttempts).isEqualTo(2);
-   assertThat(sentBody).contains("Иван", "+7 999 123-45-67", "Круглый стол «Каспий»", "13990");
+   String text=json.readTree(sentBody).path("text").asText().replace('\u00a0',' ').replace('\u202f',' ');
+   assertThat(text).contains("Иван", "+7 999 123-45-67", "1. Круглый стол «Каспий» — 1 шт.",
+    "2. Деревянное кресло «Гуниб» — 2 шт.","Итого: от 44 178 ₽");
   }
  }
 }

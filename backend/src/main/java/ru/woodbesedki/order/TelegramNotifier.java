@@ -6,6 +6,10 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.time.Duration;
 import java.time.Instant;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.text.NumberFormat;
+import java.util.Locale;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.scheduling.annotation.Scheduled;
@@ -75,26 +79,46 @@ public class TelegramNotifier {
   if (order.deliveryAddress!=null) message.append("\nАдрес: ").append(order.deliveryAddress);
   if (order.comment!=null && !order.comment.isBlank()) message.append("\nКомментарий: ").append(order.comment);
   message.append("\nТовары:");
+  BigDecimal total=BigDecimal.ZERO;
+  boolean estimate=false,missingPrice=false;
+  int number=1;
   for (var item : json.readTree(order.itemsJson)) {
    String productId=item.path("productId").asText();
    String name=item.path("name").asText("");
    if (name.isBlank()) name=catalog.find(productId).map(CatalogService.Product::name).orElse(productId);
-   message.append("\n• ").append(name).append(" — ").append(item.path("quantity").asInt()).append(" шт.");
+   int quantity=item.path("quantity").asInt();
+   message.append("\n").append(number++).append(". ").append(name).append(" — ").append(quantity).append(" шт.");
    String material=item.path("material").asText();
-   if (!material.isBlank()) message.append(", ").append(material);
-   for (String dimension : new String[]{"length","width","height"})
-    if (!item.path(dimension).isNull() && !item.path(dimension).isMissingNode())
-     message.append(", ").append(dimension).append(' ').append(item.path(dimension).asText()).append(" см");
+   if (!material.isBlank()) message.append("\n   Материал: ").append(material);
+   String[] dimensions={"length","width","height"},labels={"Длина","Ширина","Высота"};
+   for (int i=0;i<dimensions.length;i++)
+    if (!item.path(dimensions[i]).isNull() && !item.path(dimensions[i]).isMissingNode())
+     message.append("\n   ").append(labels[i]).append(": ").append(item.path(dimensions[i]).asText()).append(" см");
    if (!item.path("price").isNull() && !item.path("price").isMissingNode()) {
     String category=catalog.find(productId).map(CatalogService.Product::category).orElse("");
     String unit=item.path("priceUnit").asText("");
     if (unit.isBlank()) unit=category.equals("tables")?"linear_meter":category.equals("kitchens")?"meter":"piece";
-    message.append(", ").append(item.path("priceFrom").asBoolean()?"от ":"").append(item.path("price").asText());
-    if (unit.equals("meter") && item.path("priceFrom").asBoolean() && item.path("price").asText().matches("45000(?:\\.0+)?")) message.append(" до 70000");
-    message.append(" ₽ ").append(unit.equals("linear_meter")?"за погонный метр":unit.equals("meter")?"за метр":"за шт.");
-   }
+    BigDecimal price=new BigDecimal(item.path("price").asText());
+    BigDecimal lineTotal=price.multiply(BigDecimal.valueOf(quantity));
+    if (unit.equals("linear_meter") && !item.path("length").isNull() && !item.path("length").isMissingNode())
+     lineTotal=lineTotal.multiply(new BigDecimal(item.path("length").asText())).divide(BigDecimal.valueOf(100),0,RoundingMode.HALF_UP);
+    boolean from=item.path("priceFrom").asBoolean() || !unit.equals("piece");
+    estimate|=from;
+    total=total.add(lineTotal);
+    message.append("\n   Цена: ").append(from?"от ":"").append(rubles(price))
+     .append(unit.equals("linear_meter")?" ₽/пог. м":unit.equals("meter")?" ₽/м":" ₽");
+    message.append("; сумма: ").append(from?"от ":"").append(rubles(lineTotal)).append(" ₽");
+   } else missingPrice=true;
   }
+  message.append("\n\n").append(missingPrice?"Итого по товарам с ценой: ":"Итого: ");
+  if (total.signum()==0) message.append("уточняется");
+  else message.append(estimate||missingPrice?"от ":"").append(rubles(total)).append(" ₽");
+  if (estimate||missingPrice) message.append("\nОкончательную стоимость уточним при подтверждении заказа.");
   return message.toString();
+ }
+
+ private static String rubles(BigDecimal amount) {
+  return NumberFormat.getIntegerInstance(Locale.forLanguageTag("ru-RU")).format(amount);
  }
 
  private record Message(String chat_id,String text) {}

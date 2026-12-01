@@ -22,6 +22,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  "spring.jpa.hibernate.ddl-auto=create-drop","telegram.poll-delay-ms=600000","telegram.poll-initial-delay-ms=600000"})
 class TelegramCatalogBotTest {
  private static final CopyOnWriteArrayList<String> replies=new CopyOnWriteArrayList<>();
+ private static final CopyOnWriteArrayList<String> commandMenus=new CopyOnWriteArrayList<>();
  private static final HttpServer telegram=startServer();
  private static final Path uploads=Path.of(System.getProperty("java.io.tmpdir"),"wood-bot-test-uploads");
  @Autowired TelegramCatalogBot bot;
@@ -34,6 +35,7 @@ class TelegramCatalogBotTest {
    HttpServer server=HttpServer.create(new InetSocketAddress("127.0.0.1",0),0);
    server.createContext("/bottest-token/",exchange -> {
     if (exchange.getRequestURI().getPath().endsWith("/sendMessage")) replies.add(new String(exchange.getRequestBody().readAllBytes(),StandardCharsets.UTF_8));
+    if (exchange.getRequestURI().getPath().endsWith("/setMyCommands")) commandMenus.add(new String(exchange.getRequestBody().readAllBytes(),StandardCharsets.UTF_8));
     String body=exchange.getRequestURI().getPath().endsWith("getFile")?"{\"ok\":true,\"result\":{\"file_path\":\"photos/test.jpg\"}}":"{\"ok\":true,\"result\":[]}";
     byte[] bytes=body.getBytes(StandardCharsets.UTF_8);
     exchange.sendResponseHeaders(200,bytes.length);
@@ -69,16 +71,27 @@ class TelegramCatalogBotTest {
  private void say(long user,String text) { bot.process(json.readTree("{\"from\":{\"id\":"+user+"},\"chat\":{\"id\":"+user+"},\"text\":"+json.writeValueAsString(text)+"}")); }
 
  @Test void onlyAdminCanCreateEditPublishAndHide() throws Exception {
+  bot.registerCommands();
+  assertThat(commandMenus.getLast()).contains("list","edit","price","photo","cancel");
   say(99,"/add");say(99,"secret-product");
   assertThat(catalog.managed("secret-product")).isEmpty();
-  say(42,"/add");say(42,"new-table");say(42,"Новый стол");say(42,"Столы");say(42,"Описание стола");say(42,"от 13 990 руб");
+  say(42,"/add");say(42,"new-table");say(42,"Новый стол");
+  assertThat(replies.getLast()).contains("Беседки","Ввести вручную");
+  assertThat(json.readTree(replies.getLast()).path("reply_markup").path("keyboard").get(0).get(0).path("text").asText()).isEqualTo("Беседки");
+  say(42,"Столы");
+  assertThat(replies.getLast()).contains("Дуб","Берёза","Ввести вручную");
+  say(42,"Дуб");say(42,"Описание стола");
+  assertThat(json.readTree(replies.getLast()).path("reply_markup").path("remove_keyboard").asBoolean()).isTrue();
+  say(42,"от 13 990 руб");
   assertThat(catalog.managed("new-table")).isPresent();
+  assertThat(catalog.managed("new-table").orElseThrow().product().defaults().material()).isEqualTo("Дуб");
   assertThat(catalog.managed("new-table").orElseThrow().product().price()).isEqualByComparingTo("13990");
   assertThat(catalog.managed("new-table").orElseThrow().product().priceFrom()).isTrue();
   assertThat(catalog.managed("new-table").orElseThrow().product().priceUnit()).isEqualTo("piece");
   assertThat(catalog.find("new-table")).isEmpty();
   say(42,"/add");say(42,"new-table");
-  say(42,"another-table");say(42,"Другой стол");say(42,"Столы");say(42,"Описание");say(42,"от 21000 за погонный метр");
+  say(42,"another-table");say(42,"Другой стол");say(42,"Столы");say(42,"Ввести вручную");say(42,"Ясень");say(42,"Описание");say(42,"от 21000 за погонный метр");
+  assertThat(catalog.managed("another-table").orElseThrow().product().defaults().material()).isEqualTo("Ясень");
   assertThat(catalog.managed("another-table").orElseThrow().product().price()).isEqualByComparingTo("21000");
   assertThat(catalog.managed("another-table").orElseThrow().product().priceUnit()).isEqualTo("linear_meter");
   assertThat(replies.getLast()).contains("Далее:","/photo another-table");
@@ -94,6 +107,8 @@ class TelegramCatalogBotTest {
   assertThat(imageController.get(filename).getHeaders().getFirst("X-Content-Type-Options")).isEqualTo("nosniff");
   say(42,"/edit new-table");say(42,"название");say(42,"Стол из дерева");
   assertThat(catalog.find("new-table").orElseThrow().name()).isEqualTo("Стол из дерева");
+  say(42,"/edit new-table");say(42,"Материал");say(42,"Берёза");
+  assertThat(catalog.find("new-table").orElseThrow().defaults().material()).isEqualTo("Берёза");
   say(42,"/price new-table");say(42,"22000");
   assertThat(catalog.find("new-table").orElseThrow().price()).isEqualByComparingTo("22000");
   assertThat(catalog.find("new-table").orElseThrow().priceFrom()).isFalse();
