@@ -9,9 +9,10 @@ import java.net.http.HttpResponse;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.http.*;
 import static org.assertj.core.api.Assertions.assertThat;
-@SpringBootTest(webEnvironment=SpringBootTest.WebEnvironment.RANDOM_PORT, properties={"spring.datasource.url=jdbc:h2:mem:orders-test;DB_CLOSE_DELAY=-1","spring.jpa.hibernate.ddl-auto=create-drop"})
+@SpringBootTest(webEnvironment=SpringBootTest.WebEnvironment.RANDOM_PORT, properties={"spring.datasource.url=jdbc:h2:mem:orders-test;DB_CLOSE_DELAY=-1","spring.jpa.hibernate.ddl-auto=create-drop","ORDERS_TRUST_PROXY_CLIENT_IP=true"})
 class OrderControllerTest {
  @LocalServerPort int port;
+ private int requestIndex;
 
  @Autowired OrderRepository orders;
  @Test void savesKnownProductAndRejectsUnknown() {
@@ -40,5 +41,5 @@ class OrderControllerTest {
   assertThat(post(url,valid.replace("photo-stol-1","dining-table")).statusCode()).isEqualTo(400);
   assertThat(orders.count()).isEqualTo(2);
  }
- private HttpResponse<String> post(String url,String body){try(var client=HttpClient.newHttpClient()){return client.send(HttpRequest.newBuilder(URI.create(url)).header("Content-Type","application/json").POST(HttpRequest.BodyPublishers.ofString(body)).build(),HttpResponse.BodyHandlers.ofString());}catch(Exception e){throw new RuntimeException(e);}}
+ private HttpResponse<String> post(String url,String body){try(var client=HttpClient.newHttpClient()){return client.send(HttpRequest.newBuilder(URI.create(url)).header("Content-Type","application/json").header("X-Wood-Client-IP","192.0.2."+(++requestIndex)).POST(HttpRequest.BodyPublishers.ofString(body)).build(),HttpResponse.BodyHandlers.ofString());}catch(Exception e){throw new RuntimeException(e);}}
 }

@@ -34,14 +34,10 @@ public class TelegramNotifier {
   this.orders=orders; this.json=json; this.catalog=catalog; this.token=token; this.chatId=chatId; this.apiBase=apiBase;
  }
 
- @Scheduled(fixedDelayString="${telegram.retry-delay-ms:60000}",initialDelayString="${telegram.initial-delay-ms:5000}")
+ @Scheduled(fixedDelayString="${telegram.retry-delay-ms:5000}",initialDelayString="${telegram.initial-delay-ms:5000}")
  public synchronized void retryPending() {
   if (!configured()) return;
-  orders.findPending(PageRequest.of(0,20)).forEach(this::send);
- }
-
- public synchronized void notifyOrder(Order order) {
-  if (configured()) send(order);
+  orders.findPending(Instant.now(),PageRequest.of(0,5)).forEach(this::send);
  }
 
  private boolean configured() { return !token.isBlank() && !chatId.isBlank(); }
@@ -62,9 +58,11 @@ public class TelegramNotifier {
    order.notificationStatus="SENT";
    order.notificationError=null;
    order.notifiedAt=Instant.now();
+   order.nextNotificationAttemptAt=null;
   } catch (Exception error) {
    order.notificationStatus="PENDING";
    order.notificationError=error instanceof IllegalStateException ? error.getMessage() : "Не удалось связаться с Telegram";
+   order.nextNotificationAttemptAt=Instant.now().plusSeconds(60);
    if (error instanceof InterruptedException) Thread.currentThread().interrupt();
   }
   order.notificationAttempts=(order.notificationAttempts==null?0:order.notificationAttempts)+1;

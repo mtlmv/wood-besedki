@@ -1,6 +1,12 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {categories,formatPrice,priceUnit,products,withCurrentImages} from '../../src/lib/catalog.ts';
+import {categories,categoryImage,formatPrice,priceUnit,products,withCurrentImages} from '../../src/lib/catalog.ts';
+
+test('фото категорий берутся из подходящих товаров и учитывают опубликованный каталог',()=>{
+ assert.equal(categoryImage('tables'),'/images/catalog/stol-2.webp');
+ assert.equal(categoryImage('lights'),'/images/catalog/lustri-3.webp');
+ assert.equal(categoryImage('tables',products.filter(product=>product.id!=='photo-stol-2')),'/images/catalog/stol-1.webp');
+});
 
 test('удалённые ракурсы исчезают из данных API без пустой миниатюры',()=>{
  const twoPhotoIds='besedka-1 besedka-2 besedka-3 besedka-4 besedki-8 stol-3 stol-4 stol-5 shkaf-1 shkaf-4 lustri-1 lustri-3 lustra-4 kuhni-3 kuhni-4 kuhni-5 kacheli-1 kacheli-3png kacheli-4 krovat-4 krovat-5 arka-1 arka-2'.split(' ').map(id=>'photo-'+id);

@@ -199,3 +199,8 @@ body{padding-bottom:calc(88px + env(safe-area-inset-bottom))}.sr-only{position:a
 .card-cart-button:disabled{opacity:.5}
 .product-price small{color:var(--muted);font-size:13px;font-weight:400}
 @media(max-width:359px){.product-card,.home-products .product-card,.catalog .product-card{height:auto;min-height:260px}.product-card .card-price,.catalog .product-card .card-price,.home-products .product-card .card-price{font-size:12px}}
+
+/* Keep category photographs above their labels on narrow screens. */
+.catalog-categories a,.home-v2 .category{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;min-height:0;height:auto;padding:0}
+.catalog-categories a .category-photo,.home-v2 .category .category-photo{position:relative;inset:auto;z-index:0;display:block;width:100%;height:auto;aspect-ratio:1/1;flex:none;object-fit:cover;object-position:center;opacity:1;filter:none;transform:none}
+.catalog-categories a:hover .category-photo,.home-v2 .category:hover .category-photo{transform:none}

@@ -6,8 +6,6 @@ import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.List;
 import org.springframework.http.HttpStatus;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.web.bind.annotation.*;
 import ru.woodbesedki.catalog.CatalogService;
 import tools.jackson.core.JacksonException;
@@ -31,12 +29,10 @@ public class OrderController {
 
  private final OrderRepository orders;
  private final CatalogService catalog;
- private final TelegramNotifier notifier;
  private final ObjectMapper json;
- private static final Logger log=LoggerFactory.getLogger(OrderController.class);
 
- OrderController(OrderRepository orders, CatalogService catalog, TelegramNotifier notifier, ObjectMapper json) {
-  this.orders=orders; this.catalog=catalog; this.notifier=notifier; this.json=json;
+ OrderController(OrderRepository orders, CatalogService catalog, ObjectMapper json) {
+  this.orders=orders; this.catalog=catalog; this.json=json;
  }
 
  @PostMapping @ResponseStatus(HttpStatus.CREATED)
@@ -56,8 +52,6 @@ public class OrderController {
   }).toList();
   Order saved=orders.save(new Order(request.firstName().trim(),request.lastName().trim(),phone,
    request.fulfillment().name(),address,request.comment()==null?null:request.comment().trim(),json.writeValueAsString(items)));
-  try { notifier.notifyOrder(saved); }
-  catch (RuntimeException error) { log.error("Уведомление заказа {} осталось в очереди",saved.id,error); }
   return new Receipt(saved.id,saved.createdAt);
  }
 

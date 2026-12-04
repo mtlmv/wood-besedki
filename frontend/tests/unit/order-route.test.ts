@@ -31,3 +31,29 @@ test('недоступный Java API возвращает понятную ош
  globalThis.fetch=async()=>{throw new Error('connection refused')};
  try{const response=await POST(new Request('http://localhost/api/orders',{method:'POST',body:'{}'}));assert.equal(response.status,503)}finally{globalThis.fetch=original}
 });
+
+test('адрес покупателя передаётся только в допустимом формате',async()=>{
+ const original=globalThis.fetch;
+ const headers:string[]=[];
+ globalThis.fetch=async (_input,init)=>{headers.push(new Headers(init?.headers).get('X-Wood-Client-IP')??'');return Response.json({id:1},{status:201})};
+ try{
+  for(const address of ['192.0.2.1','spoofed; value']){
+   const response=await POST(new Request('http://localhost/api/orders',{method:'POST',headers:{'X-Wood-Client-IP':address},body:'{}'}));
+   assert.equal(response.status,201);
+  }
+  assert.deepEqual(headers,['192.0.2.1','']);
+ }finally{globalThis.fetch=original}
+});
+
+test('зависшая передача тела заказа завершается по тайм-ауту',async()=>{
+ const originalTimeout=globalThis.setTimeout;
+ const originalFetch=globalThis.fetch;
+ globalThis.setTimeout=((...args:Parameters<typeof setTimeout>)=>originalTimeout(args[0],args[1]===15_000?5:args[1],...args.slice(2))) as typeof setTimeout;
+ globalThis.fetch=async()=>{throw new Error('fetch must not be called')};
+ try{
+  const body=new ReadableStream<Uint8Array>({start(controller){controller.enqueue(new Uint8Array([123]))}});
+  const request=new Request('http://localhost/api/orders',{method:'POST',body,duplex:'half'} as RequestInit & {duplex:'half'});
+  const response=await POST(request);
+  assert.equal(response.status,408);
+ }finally{globalThis.setTimeout=originalTimeout;globalThis.fetch=originalFetch}
+});

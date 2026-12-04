@@ -19,7 +19,7 @@ export default function Order(){
   const form=new FormData(event.currentTarget);
   try{
    const response=await fetch('/api/orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({firstName:String(form.get('firstName')).trim(),lastName:String(form.get('lastName')).trim(),phone:String(form.get('phone')).trim(),fulfillment,deliveryAddress:fulfillment==='DELIVERY'?String(form.get('deliveryAddress')).trim():null,comment:String(form.get('comment')).trim(),items})});
-   if(!response.ok)throw new Error(response.status===503?'Сервер заказов сейчас недоступен. Попробуйте позже.':'Не удалось отправить заказ. Проверьте данные и попробуйте ещё раз.');
+   if(!response.ok)throw new Error(response.status===503?'Сервер заказов сейчас недоступен. Попробуйте позже.':response.status===429?'Слишком много заявок. Попробуйте позже или свяжитесь с нами.':response.status===408?'Соединение прервалось. Проверьте заказ перед повторной отправкой.':'Не удалось отправить заказ. Проверьте данные и попробуйте ещё раз.');
    const result:unknown=await response.json();
    if(!result||typeof result!=='object'||!('id' in result)||typeof result.id!=='number')throw new Error('Сервер вернул неполный ответ. Проверьте заказ перед повторной отправкой.');
    setReceipt(true);

@@ -63,7 +63,8 @@ export const products: Product[] = [
  {id:'photo-skameika-1',name:'Скамья «Сулак»',category:'benches',image:'/images/catalog/skameika-1.png',description:'Деревянная скамья со спинкой из вертикальных планок и сиденьем из широких досок. Верхняя планка спинки украшена резным растительным узором.',price:46990,priceFrom:true,images:['/images/catalog/skameika-1.png','/images/catalog/skameika-1-2.webp','/images/catalog/skameika-1-3.webp']},
  {id:'photo-skameika-2',name:'Удлиненная скамья «Сулак»',category:'benches',image:'/images/catalog/skameika-2.png',description:'Длинная деревянная скамья с реечной спинкой и сиденьем из нескольких досок. На верхней планке спинки виден резной узор, опоры имеют прямую форму.',price:46990,priceFrom:true,images:['/images/catalog/skameika-2.png','/images/catalog/skameika-2-2.webp','/images/catalog/skameika-2-3.webp']},
 ];
-export function categoryImage(category:string,items:Product[]=products){return items.find(p=>p.category===category&&p.id.startsWith('photo-'))?.image??items.find(p=>p.category===category)?.image;}
+const categoryPhotoIds:Record<string,string>={tables:'photo-stol-2',lights:'photo-lustri-3',kitchens:'photo-kuhni-4',swings:'photo-kacheli-4',beds:'photo-krovat-3'};
+export function categoryImage(category:string,items:Product[]=products){return items.find(p=>p.id===categoryPhotoIds[category]&&p.category===category)?.image??items.find(p=>p.category===category&&p.id.startsWith('photo-'))?.image??items.find(p=>p.category===category)?.image;}
 const bundledImages=new Map(products.map(product=>[product.id,product.images??[product.image]]));
 export function withCurrentImages(product:Product):Product {
  const bundled=bundledImages.get(product.id);
