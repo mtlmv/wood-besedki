@@ -72,6 +72,20 @@ public class CatalogService {
     if (entity==null) {
      entity=new ProductEntity(product.id(),product.name(),product.category(),product.image(),product.description(),i);
      entity.imagesJson=json.writeValueAsString(product.images());
+     entity.material=product.defaults()==null?null:product.defaults().material();
+    } else if (product.images()!=null && !product.images().isEmpty()) {
+     var current=new java.util.ArrayList<>(images(entity));
+     boolean changed=current.removeIf(image->image.startsWith("/images/catalog/") && !product.images().contains(image));
+     for (String image:product.images()) {
+      if (!current.contains(image)) {
+       current.add(image);
+       changed=true;
+      }
+     }
+     if (changed) {
+      entity.imagesJson=json.writeValueAsString(current);
+      repository.save(entity);
+     }
     }
     if (entity.name.equals(PREVIOUS_NAMES.get(product.id()))) {
      entity.name=product.name();
@@ -113,9 +127,14 @@ public class CatalogService {
    case "name" -> { checkName(value);product.name=value.trim(); }
    case "description" -> { if (value.length()>3000) throw new IllegalArgumentException("Описание длиннее 3000 символов");product.description=value.trim(); }
    case "category" -> { checkCategory(value);product.category=value; }
-   default -> throw new IllegalArgumentException("Можно менять только название, описание и категорию");
+   case "material" -> { checkMaterial(value);product.material=value.trim(); }
+   default -> throw new IllegalArgumentException("Можно менять только название, описание, категорию и материал");
   }
   return toProduct(repository.save(product));
+ }
+
+ private void checkMaterial(String value) {
+  if (value==null || value.isBlank() || value.length()>100) throw new IllegalArgumentException("Материал: от 1 до 100 символов");
  }
 
  public Product setPrice(String id,BigDecimal price,boolean priceFrom,String priceUnit) {
@@ -165,6 +184,7 @@ public class CatalogService {
  }
  private Product toProduct(ProductEntity entity) {
   String unit=entity.priceUnit!=null?entity.priceUnit:entity.category.equals("tables")?"linear_meter":entity.category.equals("kitchens")?"meter":"piece";
-  return new Product(entity.id,entity.name,entity.category,entity.image,images(entity),entity.description,entity.price,Boolean.TRUE.equals(entity.priceFrom),unit,null);
+  Defaults defaults=entity.material==null?null:new Defaults(entity.material,null,null,null);
+  return new Product(entity.id,entity.name,entity.category,entity.image,images(entity),entity.description,entity.price,Boolean.TRUE.equals(entity.priceFrom),unit,defaults);
  }
 }

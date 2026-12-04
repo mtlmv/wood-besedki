@@ -7,6 +7,8 @@ import java.net.http.HttpResponse;
 import java.time.Duration;
 import java.math.BigDecimal;
 import java.util.Arrays;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
@@ -23,6 +25,9 @@ import tools.jackson.databind.ObjectMapper;
 public class TelegramCatalogBot {
  private static final Logger log=LoggerFactory.getLogger(TelegramCatalogBot.class);
  private static final String PRICE_PROMPT="Введите цену: 21990 (фиксированная), от 21990 или от 21990 за погонный метр. Можно также написать: без цены.";
+ private static final String MANUAL="Ввести вручную";
+ private static final List<String> MATERIALS=List.of("Дуб","Сосна","Берёза","Лиственница");
+ private static final List<String> CATEGORY_LABELS=List.of("Беседки","Столы","Стулья","Шкафы","Люстры","Лежаки","Кухни","Качели","Кровати","Тумбы","Арки","Скамьи");
  private static final Map<String,String> CATEGORY_NAMES=Map.ofEntries(
   Map.entry("беседки","gazebos"),Map.entry("столы","tables"),Map.entry("стулья","chairs"),
   Map.entry("шкафы","cabinets"),Map.entry("люстры","lights"),Map.entry("лежаки","loungers"),
@@ -37,9 +42,11 @@ public class TelegramCatalogBot {
  private final Set<Long> admins;
  private final HttpClient client=HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(5)).build();
  private final Map<Long,Session> sessions=new ConcurrentHashMap<>();
+ private volatile boolean commandsRegistered;
 
  private static class Session {
-  String step,id,name,category,description,field;
+  String step,id,name,category,material,description,field;
+  boolean manualInput;
   Session(String step) { this.step=step; }
  }
 
@@ -54,6 +61,8 @@ public class TelegramCatalogBot {
  @Scheduled(fixedDelayString="${telegram.poll-delay-ms:1000}",initialDelayString="${telegram.poll-initial-delay-ms:5000}")
  public void poll() {
   if (token.isBlank() || admins.isEmpty()) return;
+  if (!commandsRegistered) try { registerCommands(); }
+  catch (Exception error) { log.warn("Не удалось зарегистрировать команды Telegram: {}",error.getClass().getSimpleName()); }
   TelegramCursor cursor=cursors.findById(1L).orElseGet(TelegramCursor::new);
   try {
    JsonNode response=post("getUpdates",Map.of("offset",cursor.nextOffset,"timeout",10,"allowed_updates",new String[]{"message"}));
@@ -68,6 +77,22 @@ public class TelegramCatalogBot {
   } catch (Exception error) { log.warn("Не удалось опросить Telegram: {}",error.getClass().getSimpleName()); }
  }
 
+ void registerCommands() throws Exception {
+  List<Map<String,String>> commands=List.of(
+   Map.of("command","list","description","Список товаров и ID"),
+   Map.of("command","add","description","Добавить товар"),
+   Map.of("command","edit","description","Изменить товар: добавьте ID"),
+   Map.of("command","price","description","Изменить цену: добавьте ID"),
+   Map.of("command","photo","description","Добавить фото: добавьте ID"),
+   Map.of("command","hide","description","Скрыть товар: добавьте ID"),
+   Map.of("command","show","description","Показать товар: добавьте ID"),
+   Map.of("command","delete","description","Удалить товар: добавьте ID"),
+   Map.of("command","cancel","description","Отменить действие"),
+   Map.of("command","help","description","Показать подсказку"));
+  for (long admin:admins) post("setMyCommands",Map.of("commands",commands,"scope",Map.of("type","chat","chat_id",admin)));
+  commandsRegistered=true;
+ }
+
  void process(JsonNode message) {
   long userId=message.path("from").path("id").asLong();
   long chatId=message.path("chat").path("id").asLong();
@@ -75,8 +100,8 @@ public class TelegramCatalogBot {
   String input=message.path("text").asText("").trim();
   try {
    String answer=handle(userId,input,message);
-   if (answer!=null) reply(chatId,answer);
-  } catch (IllegalArgumentException error) { reply(chatId,error.getMessage()); }
+   if (answer!=null) reply(chatId,answer,sessions.get(userId));
+  } catch (IllegalArgumentException error) { reply(chatId,error.getMessage(),sessions.get(userId)); }
  }
 
  private String handle(long userId,String input,JsonNode message) {
@@ -85,7 +110,7 @@ public class TelegramCatalogBot {
    Управление товарами:
    /list — список товаров и их ID
    /add — добавить товар
-   /edit ID — изменить название, описание или категорию
+   /edit ID — изменить название, описание, категорию или материал
    /price ID — изменить цену
    /photo ID — добавить фото
    /hide ID — скрыть с сайта
@@ -114,7 +139,7 @@ public class TelegramCatalogBot {
   if (input.startsWith("/edit ")) {
    String id=input.substring(6).trim();catalog.managed(id).orElseThrow(()->new IllegalArgumentException("Товар не найден"));
    Session session=new Session("EDIT_FIELD");session.id=id;sessions.put(userId,session);
-   return "Что изменить у "+id+"? Отправьте: название, описание, категория или цена.";
+   return "Что изменить у "+id+"? Выберите кнопку или напишите: название, описание, категория, материал или цена.";
   }
   if (input.startsWith("/photo ")) {
    String id=input.substring(7).trim();catalog.managed(id).orElseThrow(()->new IllegalArgumentException("Товар не найден"));
@@ -123,6 +148,16 @@ public class TelegramCatalogBot {
   }
   Session session=sessions.get(userId);
   if (session==null) return "Неизвестная команда. Отправьте /help.";
+  if (input.equalsIgnoreCase(MANUAL) && Set.of("NEW_CATEGORY","NEW_MATERIAL","EDIT_FIELD","EDIT_VALUE").contains(session.step)
+      && (!session.step.equals("EDIT_VALUE") || Set.of("category","material").contains(session.field))) {
+   session.manualInput=true;
+   return switch (session.step) {
+    case "NEW_CATEGORY" -> "Введите категорию вручную. Далее выберите материал.";
+    case "NEW_MATERIAL" -> "Введите материал вручную. Далее введите описание.";
+    case "EDIT_FIELD" -> "Напишите, что изменить: название, описание, категория, материал или цена.";
+    default -> "Введите новое значение вручную.";
+   };
+  }
   if (session.step.equals("PHOTO")) {
    JsonNode photos=message.path("photo");
    if (!photos.isArray() || photos.isEmpty()) return "Отправьте изображение как фото Telegram.";
@@ -139,12 +174,13 @@ public class TelegramCatalogBot {
     images.delete(catalog.delete(session.id));sessions.remove(userId);return "Товар удалён: "+session.id+". Далее: /list или /add.";
    }
    case "NEW_ID" -> { catalog.checkNewId(input);session.id=input;session.step="NEW_NAME";return "Введите название товара."; }
-   case "NEW_NAME" -> { if (input.length()>200) return "Название должно быть короче 200 символов.";session.name=input;session.step="NEW_CATEGORY";return "Введите категорию: "+String.join(", ",CATEGORY_NAMES.keySet()); }
-   case "NEW_CATEGORY" -> { String category=CATEGORY_NAMES.getOrDefault(input.toLowerCase(),input);if (!CatalogService.CATEGORIES.contains(category)) return "Неизвестная категория. Варианты: "+String.join(", ",CATEGORY_NAMES.keySet());session.category=category;session.step="NEW_DESC";return "Введите описание товара."; }
+   case "NEW_NAME" -> { if (input.length()>200) return "Название должно быть короче 200 символов.";session.name=input;session.step="NEW_CATEGORY";return "Выберите категорию кнопкой или введите вручную."; }
+   case "NEW_CATEGORY" -> { String category=CATEGORY_NAMES.getOrDefault(input.toLowerCase(),input);if (!CatalogService.CATEGORIES.contains(category)) return "Неизвестная категория. Выберите кнопку или введите категорию вручную.";session.category=category;session.step="NEW_MATERIAL";session.manualInput=false;return "Выберите материал кнопкой или введите вручную."; }
+   case "NEW_MATERIAL" -> { if (input.length()>100) return "Материал должен быть короче 100 символов.";session.material=input;session.step="NEW_DESC";session.manualInput=false;return "Введите описание товара. Далее потребуется указать цену."; }
    case "NEW_DESC" -> { session.description=input;session.step="NEW_PRICE";return PRICE_PROMPT; }
-   case "NEW_PRICE" -> { Price price=parsePrice(input);try { catalog.create(session.id,session.name,session.category,session.description); } catch (IllegalArgumentException error) { sessions.remove(userId);return error.getMessage()+" Для нового товара начните /add."; }catalog.setPrice(session.id,price.amount(),price.from(),price.unit());sessions.remove(userId);return "Товар создан скрытым. Далее: /photo "+session.id+", затем /show "+session.id+"."; }
+   case "NEW_PRICE" -> { Price price=parsePrice(input);try { catalog.create(session.id,session.name,session.category,session.description); } catch (IllegalArgumentException error) { sessions.remove(userId);return error.getMessage()+" Для нового товара начните /add."; }catalog.edit(session.id,"material",session.material);catalog.setPrice(session.id,price.amount(),price.from(),price.unit());sessions.remove(userId);return "Товар создан скрытым. Далее: /photo "+session.id+", затем /show "+session.id+"."; }
    case "PRICE" -> { Price price=parsePrice(input);catalog.setPrice(session.id,price.amount(),price.from(),price.unit());sessions.remove(userId);return "Цена товара "+session.id+" обновлена. Далее: проверьте карточку на сайте или отправьте /list."; }
-   case "EDIT_FIELD" -> { String field=Map.of("название","name","описание","description","категория","category","цена","price").getOrDefault(input.toLowerCase(),input);if (!Set.of("name","description","category","price").contains(field)) return "Выберите название, описание, категорию или цену.";session.field=field;session.step="EDIT_VALUE";return field.equals("price")?PRICE_PROMPT:"Введите новое значение для "+input+"."; }
+   case "EDIT_FIELD" -> { String field=Map.of("название","name","описание","description","категория","category","материал","material","цена","price").getOrDefault(input.toLowerCase(),input);if (!Set.of("name","description","category","material","price").contains(field)) return "Выберите название, описание, категорию, материал или цену.";session.field=field;session.step="EDIT_VALUE";session.manualInput=false;return field.equals("price")?PRICE_PROMPT:Set.of("category","material").contains(field)?"Выберите новое значение кнопкой или введите вручную.":"Введите новое значение для "+input+"."; }
    case "EDIT_VALUE" -> { if (session.field.equals("price")) { Price price=parsePrice(input);catalog.setPrice(session.id,price.amount(),price.from(),price.unit()); } else catalog.edit(session.id,session.field,session.field.equals("category")?CATEGORY_NAMES.getOrDefault(input.toLowerCase(),input):input);sessions.remove(userId);return "Карточка "+session.id+" обновлена. Далее: /list или /edit "+session.id+"."; }
    default -> { sessions.remove(userId);return "Начните снова с /help."; }
   }
@@ -178,8 +214,24 @@ public class TelegramCatalogBot {
   catch (Exception error) { throw new IllegalArgumentException("Не удалось сохранить фото"); }
  }
 
- private void reply(long chatId,String text) {
-  try { post("sendMessage",Map.of("chat_id",chatId,"text",text)); }
+ private Object keyboard(Session session) {
+  if (session==null || session.manualInput) return Map.of("remove_keyboard",true);
+  List<String> options=switch (session.step) {
+   case "NEW_CATEGORY" -> CATEGORY_LABELS;
+   case "NEW_MATERIAL" -> MATERIALS;
+   case "EDIT_FIELD" -> List.of("Название","Описание","Категория","Материал","Цена");
+   case "EDIT_VALUE" -> session.field.equals("category")?CATEGORY_LABELS:session.field.equals("material")?MATERIALS:List.of();
+   default -> List.of();
+  };
+  if (options.isEmpty()) return Map.of("remove_keyboard",true);
+  List<List<Map<String,String>>> rows=new ArrayList<>();
+  for (int i=0;i<options.size();i+=2) rows.add(options.subList(i,Math.min(i+2,options.size())).stream().map(text->Map.of("text",text)).toList());
+  rows.add(List.of(Map.of("text",MANUAL)));
+  return Map.of("keyboard",rows,"resize_keyboard",true,"one_time_keyboard",true);
+ }
+
+ private void reply(long chatId,String text,Session session) {
+  try { post("sendMessage",Map.of("chat_id",chatId,"text",text,"reply_markup",keyboard(session))); }
   catch (Exception error) { log.warn("Не удалось ответить администратору Telegram: {}",error.getClass().getSimpleName()); }
  }
 

@@ -24,6 +24,8 @@ out/
 backend/target/
 backend/data/
 backend/uploads/
+/deploy/data/
+/deploy/*.tar.gz
 /data/
 frontend/tests/screenshots/
 .taste-skill/
