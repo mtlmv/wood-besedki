@@ -37,7 +37,7 @@ export default function Shell({children}:{children:React.ReactNode}){
     <form action="/catalog" method="get"><input ref={searchInput} type="search" name="q" aria-label="Поиск по каталогу" placeholder="Название товара"/><button type="submit">Найти</button></form>
    </div>}
   </header>
-  <DesktopHeader/>{children}{error&&<p className="global-error" role="alert">{error}</p>}
+  <DesktopHeader/>{children}<footer className="legal-footer"><a href="/privacy">Конфиденциальность</a><a href="/terms">Условия использования</a><a href="/cookies">Хранение данных</a></footer>{error&&<p className="global-error" role="alert">{error}</p>}
   <nav className="bottom-nav" aria-label="Основная навигация">
    <Link aria-current={home?'page':undefined} href="/"><Icon name="home"/><span>Главная</span></Link>
    <Link aria-current={catalog?'page':undefined} href="/catalog" onClick={()=>{setSearchOpen(false);setContactOpen(false)}}><Icon name="catalog"/><span>Каталог</span></Link>
