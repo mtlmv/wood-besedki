@@ -33,6 +33,7 @@ public class TelegramCatalogBot {
   Map.entry("шкафы","cabinets"),Map.entry("люстры","lights"),Map.entry("лежаки","loungers"),
   Map.entry("кухни","kitchens"),Map.entry("качели","swings"),Map.entry("кровати","beds"),
   Map.entry("тумбы","bedside-tables"),Map.entry("арки","arches"),Map.entry("скамьи","benches"));
+ private final ru.woodbesedki.order.OrderRetention orderRetention;
  private final CatalogService catalog;
  private final ProductImages images;
  private final TelegramCursorRepository cursors;
@@ -51,10 +52,11 @@ public class TelegramCatalogBot {
  }
 
  TelegramCatalogBot(CatalogService catalog,ProductImages images,TelegramCursorRepository cursors,ObjectMapper json,
+                    ru.woodbesedki.order.OrderRetention orderRetention,
                     @Value("${TELEGRAM_BOT_TOKEN:}") String token,
                     @Value("${TELEGRAM_ADMIN_IDS:}") String adminIds,
                     @Value("${telegram.api-base:https://api.telegram.org}") String apiBase) {
-  this.catalog=catalog;this.images=images;this.cursors=cursors;this.json=json;this.token=token;this.apiBase=apiBase;
+  this.orderRetention=orderRetention;this.catalog=catalog;this.images=images;this.cursors=cursors;this.json=json;this.token=token;this.apiBase=apiBase;
   this.admins=adminIds.isBlank()?Set.of():Arrays.stream(adminIds.split(",")).map(String::trim).map(Long::parseLong).collect(Collectors.toUnmodifiableSet());
  }
 
@@ -80,6 +82,7 @@ public class TelegramCatalogBot {
  void registerCommands() throws Exception {
   List<Map<String,String>> commands=List.of(
    Map.of("command","list","description","Список товаров и ID"),
+   Map.of("command","complete","description","Завершить заказ: добавьте номер"),
    Map.of("command","add","description","Добавить товар"),
    Map.of("command","edit","description","Изменить товар: добавьте ID"),
    Map.of("command","price","description","Изменить цену: добавьте ID"),
@@ -105,9 +108,14 @@ public class TelegramCatalogBot {
  }
 
  private String handle(long userId,String input,JsonNode message) {
+  if (input.startsWith("/complete ")) {
+   try { return orderRetention.complete(Long.parseLong(input.substring(10).trim())); }
+   catch (NumberFormatException error) { throw new IllegalArgumentException("Укажите номер заказа: /complete 123"); }
+  }
   if (input.equals("/cancel")) { sessions.remove(userId);return "Действие отменено. Далее: /list или /help."; }
   if (input.equals("/start") || input.equals("/help")) return """
    Управление товарами:
+   /complete НОМЕР — отметить заказ завершённым
    /list — список товаров и их ID
    /add — добавить товар
    /edit ID — изменить название, описание, категорию или материал

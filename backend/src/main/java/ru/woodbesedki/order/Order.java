@@ -15,6 +15,7 @@ public class Order {
  @Column(length=20) public String notificationStatus = "PENDING";
  public Integer notificationAttempts = 0;
  public Instant notifiedAt;
+ public Instant completedAt;
  public Instant nextNotificationAttemptAt;
  @Column(length=500) public String notificationError;
  protected Order() {}
