@@ -3,12 +3,9 @@ import Link from 'next/link';
 import {useEffect,useState} from 'react';
 import {categories,categoryImage,formatPrice,priceUnit,type Product} from '@/lib/catalog';
 import FavoriteButton from './favorite-button';
-import {useCart} from './store';
 
 export function ProductCard({product}:{product:Product}){
- const {add,ready}=useCart();
- const [added,setAdded]=useState(false);
- return <article className="product-card"><Link href={'/catalog/'+product.id}><span className="card-image"><img src={product.image} alt={product.name} width="300" height="320"/></span><h3>{product.name}</h3>{formatPrice(product)&&<p className="card-price"><strong>{formatPrice(product)}</strong>{priceUnit(product)&&<small>{priceUnit(product)}</small>}</p>}</Link><FavoriteButton productId={product.id}/><button type="button" className="card-cart-button" aria-label={`Добавить в корзину: ${product.name}`} disabled={!ready} onClick={()=>{if(add(product.id))setAdded(true)}} aria-live="polite" title={added?'Добавлено в корзину':'Добавить в корзину'}><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 4h2l2 11h11l2-8H6"/><circle cx="9" cy="20" r="1"/><circle cx="17" cy="20" r="1"/></svg><span className="sr-only">{added?'Добавлено в корзину':''}</span></button></article>;
+ return <article className="product-card"><Link href={'/catalog/'+product.id}><span className="card-image"><img src={product.image} alt={product.name} width="300" height="320"/></span><h3>{product.name}</h3>{formatPrice(product)&&<p className="card-price"><strong>{formatPrice(product)}</strong>{priceUnit(product)&&<small>{priceUnit(product)}</small>}</p>}</Link><FavoriteButton productId={product.id}/></article>;
 }
 
 export default function Catalog({products,selected,search,initialQuery=''}:{products:Product[];selected?:string;search?:boolean;initialQuery?:string}){
