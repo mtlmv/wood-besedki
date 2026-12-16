@@ -28,3 +28,7 @@
         header_up X-Wood-Client-IP {remote_host}
     }
 }
+
+www.{$SITE_DOMAIN} {
+    redir https://{$SITE_DOMAIN}{uri} permanent
+}
