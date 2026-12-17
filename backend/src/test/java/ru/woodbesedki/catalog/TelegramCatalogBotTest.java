@@ -23,25 +23,28 @@ import static org.assertj.core.api.Assertions.assertThat;
 class TelegramCatalogBotTest {
  private static final CopyOnWriteArrayList<String> replies=new CopyOnWriteArrayList<>();
  private static final CopyOnWriteArrayList<String> commandMenus=new CopyOnWriteArrayList<>();
+ private static final CopyOnWriteArrayList<String> polls=new CopyOnWriteArrayList<>();
  private static final HttpServer telegram=startServer();
  private static final Path uploads=Path.of(System.getProperty("java.io.tmpdir"),"wood-bot-test-uploads");
  @Autowired TelegramCatalogBot bot;
  @Autowired CatalogService catalog;
  @Autowired ProductImages.Controller imageController;
+ @Autowired TelegramCursorRepository cursors;
  @Autowired ObjectMapper json;
 
  private static HttpServer startServer() {
   try {
    HttpServer server=HttpServer.create(new InetSocketAddress("127.0.0.1",0),0);
-   server.createContext("/bottest-token/",exchange -> {
+   server.createContext("/bot123456:test-token/",exchange -> {
     if (exchange.getRequestURI().getPath().endsWith("/sendMessage")) replies.add(new String(exchange.getRequestBody().readAllBytes(),StandardCharsets.UTF_8));
     if (exchange.getRequestURI().getPath().endsWith("/setMyCommands")) commandMenus.add(new String(exchange.getRequestBody().readAllBytes(),StandardCharsets.UTF_8));
+    if (exchange.getRequestURI().getPath().endsWith("/getUpdates")) polls.add(new String(exchange.getRequestBody().readAllBytes(),StandardCharsets.UTF_8));
     String body=exchange.getRequestURI().getPath().endsWith("getFile")?"{\"ok\":true,\"result\":{\"file_path\":\"photos/test.jpg\"}}":"{\"ok\":true,\"result\":[]}";
     byte[] bytes=body.getBytes(StandardCharsets.UTF_8);
     exchange.sendResponseHeaders(200,bytes.length);
     try(var out=exchange.getResponseBody()){out.write(bytes);}
    });
-   server.createContext("/file/bottest-token/photos/test.jpg",exchange -> {
+   server.createContext("/file/bot123456:test-token/photos/test.jpg",exchange -> {
     byte[] bytes=testPhoto();
     exchange.sendResponseHeaders(200,bytes.length);
     try(var out=exchange.getResponseBody()){out.write(bytes);}
@@ -57,7 +60,7 @@ class TelegramCatalogBotTest {
  }
 
  @DynamicPropertySource static void properties(DynamicPropertyRegistry registry) {
-  registry.add("TELEGRAM_BOT_TOKEN",()->"test-token");
+  registry.add("TELEGRAM_BOT_TOKEN",()->"123456:test-token");
   registry.add("TELEGRAM_ADMIN_IDS",()->"42");
   registry.add("telegram.api-base",()->"http://127.0.0.1:"+telegram.getAddress().getPort());
   registry.add("UPLOAD_DIR",uploads::toString);
@@ -69,6 +72,16 @@ class TelegramCatalogBotTest {
  }
 
  private void say(long user,String text) { bot.process(json.readTree("{\"from\":{\"id\":"+user+"},\"chat\":{\"id\":"+user+"},\"text\":"+json.writeValueAsString(text)+"}")); }
+
+ @Test void cursorBelongsToBot() {
+  assertThat(TelegramCatalogBot.cursorIdForToken("123456:first-token")).isEqualTo(123456L);
+  assertThat(TelegramCatalogBot.cursorIdForToken("654321:second-token")).isEqualTo(654321L);
+  TelegramCursor previous=new TelegramCursor(1L);
+  previous.nextOffset=900L;
+  cursors.save(previous);
+  bot.poll();
+  assertThat(json.readTree(polls.getLast()).path("offset").asLong()).isZero();
+ }
 
  @Test void onlyAdminCanCreateEditPublishAndHide() throws Exception {
   bot.registerCommands();

@@ -8,4 +8,5 @@ class TelegramCursor {
  @Id Long id=1L;
  long nextOffset;
  protected TelegramCursor() {}
+ TelegramCursor(long botId) { this.id=botId; }
 }

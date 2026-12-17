@@ -65,7 +65,8 @@ public class TelegramCatalogBot {
   if (token.isBlank() || admins.isEmpty()) return;
   if (!commandsRegistered) try { registerCommands(); }
   catch (Exception error) { log.warn("Не удалось зарегистрировать команды Telegram: {}",error.getClass().getSimpleName()); }
-  TelegramCursor cursor=cursors.findById(1L).orElseGet(TelegramCursor::new);
+  long botId=cursorIdForToken(token);
+  TelegramCursor cursor=cursors.findById(botId).orElseGet(()->new TelegramCursor(botId));
   try {
    JsonNode response=post("getUpdates",Map.of("offset",cursor.nextOffset,"timeout",10,"allowed_updates",new String[]{"message"}));
    for (JsonNode update:response.path("result")) {
@@ -77,6 +78,14 @@ public class TelegramCatalogBot {
     cursors.save(cursor);
    }
   } catch (Exception error) { log.warn("Не удалось опросить Telegram: {}",error.getClass().getSimpleName()); }
+ }
+
+ static long cursorIdForToken(String token) {
+  int separator=token.indexOf(':');
+  if(separator<1)throw new IllegalArgumentException("Неверный формат токена Telegram-бота");
+  long botId=Long.parseLong(token.substring(0,separator));
+  if(botId<=0)throw new IllegalArgumentException("Неверный ID Telegram-бота");
+  return botId;
  }
 
  void registerCommands() throws Exception {
